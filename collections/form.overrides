@@ -286,6 +286,9 @@
                 min-width: @labelWidthHorizontal;
                 margin-right: 0;
             }
+            > .field {
+                display: inline-block;
+            }
         }
         .stacked.fields {
             flex-direction: column;
