@@ -11,19 +11,21 @@
     }
 
     // Specific styles for secondary menu variant
-    &.secondary {
-
-    }
+    //&.secondary {}
 
     // Alternative styles when sticky
     &.sticky {
-        position: fixed;
         top: 0;
         width: 100%;
         transition: height 0.2s, top 0.2s;
 
         background: @background;
         z-index: 9999;
+
+        // Menu with notifications above will use native sticky
+        &:not(.native) {
+            position: fixed;
+        }
 
         // Make sure logo always scales smoothly with navbar
         .logo {

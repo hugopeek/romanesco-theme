@@ -165,6 +165,22 @@ body:after {
     }
 }
 
+// If notifications are present, native sticky is used for the menu. This means
+//  the header is no longer positioned on top of the main container (as it would
+//  have been with position:fixed). A negative offset fixes this.
+// And for reasons unknown, a display reset is needed on the header itself..
+#header.with.notification:not(.non-stick) {
+    display: initial;
+
+    + #main {
+        margin-top: -(@mainMenuHeight);
+
+        // Keep the collapsing sticky navbar out of Chromium's scroll anchoring,
+        // so tightening the nav doesn't move scrollY.
+        overflow-anchor: none;
+    }
+}
+
 // Detail page
 body.detail {
     @media only screen and (max-width: @largestTabletScreen) {

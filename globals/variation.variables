@@ -68,3 +68,6 @@
 @variationTransitionPulse: false;
 @variationTransitionJiggle: false;
 @variationTransitionGlow: false;
+
+/* Nag */
+@variationNagColors: @variationLabelColors;

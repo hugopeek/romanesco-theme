@@ -1,3 +1,23 @@
 /*******************************
          Theme Overrides
 *******************************/
+
+// Inverted behaviour is the other way around with Nags.
+// Light is inverted, grey is the default. Yeah..
+.ui.nag {
+    &.primary-color:not(.inverted),
+    &.secondary-color:not(.inverted) {
+        color: @textColor;
+        > .title {
+            color: @textColor;
+        }
+    }
+    &.inverted:not(.basic),
+    &.inverted:not(.basic) > .title,
+    &.inverted:not(.basic) a {
+        color: @white;
+    }
+    &.inverted:not(.basic) a {
+        text-decoration: underline;
+    }
+}

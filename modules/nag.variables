@@ -1,3 +1,9 @@
 /*******************************
              Nag
 *******************************/
+
+@color: @white;
+@titleColor: @white;
+
+@opacity: 1;
+@borderRadius: 0;
