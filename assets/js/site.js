@@ -10,19 +10,19 @@ $(function() {
         animateChildren: false
     });
 
-    let $dropdown = $('.ui.dropdown:not(.simple):not(.multiple):not(.with.other)');
+    var $dropdown = $('.ui.dropdown:not(.simple):not(.multiple):not(.with.other)');
     if ($dropdown.length) {
         $dropdown.dropdown({
             fullTextSearch: true
         });
     }
 
-    let $tooltip = $('.with.tooltip');
+    var $tooltip = $('.with.tooltip');
     if ($tooltip.length) {
         $tooltip.popup();
     }
 
-    let $tooltipOnClick = $('.with.tooltip.onclick');
+    var $tooltipOnClick = $('.with.tooltip.onclick');
     if ($tooltipOnClick.length) {
         $tooltipOnClick.popup({
             on: 'click',
@@ -32,8 +32,8 @@ $(function() {
         });
     }
 
-    let $tabbedMenu = $('.ui.tabbed.menu:not(#submenu) .item');
-    let $tabularMenu = $('.ui.tabular.menu:not(#submenu) .item');
+    var $tabbedMenu = $('.ui.tabbed.menu:not(#submenu) .item');
+    var $tabularMenu = $('.ui.tabular.menu:not(#submenu) .item');
     if ($tabbedMenu.length) {
         $tabbedMenu.tab();
     }
@@ -41,8 +41,8 @@ $(function() {
         $tabularMenu.tab();
     }
 
-    let $checkbox = $('.ui.checkbox:not(.other):not(.collapsible):not(.slave)');
-    let $radio = $('.ui.radio.checkbox:not(.other):not(.collapsible):not(.slave)');
+    var $checkbox = $('.ui.checkbox:not(.other):not(.collapsible):not(.slave)');
+    var $radio = $('.ui.radio.checkbox:not(.other):not(.collapsible):not(.slave)');
     if ($checkbox.length) {
         $checkbox.checkbox();
     }
@@ -50,63 +50,119 @@ $(function() {
         $radio.checkbox();
     }
 
-    let $dimmer = $('.ui.dimmable');
+    var $dimmer = $('.ui.dimmable');
     if ($dimmer.length) {
         $dimmer.dimmer({
             on: 'hover'
         });
     }
 
-    let $embed = $('.ui.video.embed:not(.consent)');
+    var $embed = $('.ui.video.embed:not(.consent)');
     if ($embed.length) {
         $embed.embed();
     }
 
-    let $rating = $('.ui.rating');
+    var $rating = $('.ui.rating');
     if ($rating.length) {
         $rating.rating('disable');
+    }
+
+    var $nag = $('.ui.nag');
+    if ($nag.length) {
+        $nag.nag({
+            persist: true,
+            expires: 1,
+            secure: true,
+            samesite: true,
+            storageMethod: 'localstorage'
+        });
     }
 });
 
 // Sticky navbar behaviour
+// $(function() {
+//     var $menu = $("#menu.sticky");
+//     var $header = $("#header.sticky");
+//     var mastheadHeight = $("#masthead").height() || 0;
+//     var offset = mastheadHeight + 50;
+//     var scrolling = false;
+//     var lastScrollY = 0;
+
+//     function handleScroll() {
+//         var scroll = $(window).scrollTop();
+//         lastScrollY = scroll;
+
+//         if (scroll > offset) {
+//             if (!$menu.hasClass("tightened")) {
+//                 $menu.addClass("tightened");
+//                 $header.addClass("beam-me-up");
+//             }
+//         }
+//         if (scroll < (offset - 10)) {
+//             if ($menu.hasClass("tightened")) {
+//                 $menu.removeClass("tightened");
+//                 $header.removeClass("beam-me-up");
+//             }
+//         }
+
+//         scrolling = false;
+//     }
+
+//     // Request animation frame for smooth performance
+//     function onScroll() {
+//         if (!scrolling) {
+//             window.requestAnimationFrame(handleScroll);
+//             scrolling = true;
+//         }
+//     }
+//     $(window).on('scroll', onScroll);
+
+//     // Check scroll position on page load
+//     handleScroll();
+// });
+
+// Sticky navbar behaviour
 $(function() {
     var $menu = $("#menu.sticky");
+
+    // Nothing to do if the horizontal nav isn't sticky
+    if (!$menu.length) {
+        return;
+    }
+
     var $header = $("#header.sticky");
-    var mastheadHeight = $("#masthead").height() || 0;
-    var offset = mastheadHeight + 50;
-    var scrolling = false;
-    var lastScrollY = 0;
 
-    function handleScroll() {
-        var scroll = $(window).scrollTop();
-        lastScrollY = scroll;
+    // Zero-height marker that stays in normal flow, immediately before the
+    // fixed navbar. It scrolls with the document, so the classes we toggle
+    // can never move it — this is what removes the feedback loop.
+    var $trigger = $("<div/>", {
+        "class": "sticky-trigger",
+        "aria-hidden": "true"
+    }).css({
+        height: 0,
+        margin: 0,
+        padding: 0,
+        border: 0
+    });
 
-        if (scroll > offset) {
-            if (!$menu.hasClass("tightened")) {
-                $menu.addClass("tightened");
-                $header.addClass("beam-me-up");
-            }
-        } else {
-            if ($menu.hasClass("tightened")) {
-                $menu.removeClass("tightened");
-                $header.removeClass("beam-me-up");
-            }
+    // Inserted before #menu, not after, so the `#menu.sticky + .ui.vertical.segment`
+    // padding rule in menu.css keeps matching.
+    $trigger.insertBefore($menu);
+
+    $trigger.visibility({
+        once: false,          // fire on every crossing, not just the first
+        silent: true,
+        observeChanges: false,
+        offset: -50,          // fire 50px after the marker passes the top (0 = right at it)
+        onTopPassed: function() {
+            $menu.addClass("tightened");
+            $header.addClass("beam-me-up");
+        },
+        onTopPassedReverse: function() {
+            $menu.removeClass("tightened");
+            $header.removeClass("beam-me-up");
         }
-
-        scrolling = false;
-    }
-
-    // Request animation frame for smooth performance
-    function onScroll() {
-        if (!scrolling) {
-            window.requestAnimationFrame(handleScroll);
-            scrolling = true;
-        }
-    }
-    $(window).on('scroll', onScroll);
-
-    // Check scroll position on page load
-    handleScroll();
+    });
 });
 
 // Dropdown navigation
@@ -515,7 +571,7 @@ $(document).on('pdopage_load', function(e, config, response) {
     //console.log(config.wrapper);
 
     // Ratings
-    let $rating = $('.ui.rating');
+    var $rating = $('.ui.rating');
     if ($rating.length) {
         $rating.rating('disable');
     }
