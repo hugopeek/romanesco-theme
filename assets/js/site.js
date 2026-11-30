@@ -80,72 +80,24 @@ $(function() {
 });
 
 // Sticky navbar behaviour
-// $(function() {
-//     var $menu = $("#menu.sticky");
-//     var $header = $("#header.sticky");
-//     var mastheadHeight = $("#masthead").height() || 0;
-//     var offset = mastheadHeight + 50;
-//     var scrolling = false;
-//     var lastScrollY = 0;
-
-//     function handleScroll() {
-//         var scroll = $(window).scrollTop();
-//         lastScrollY = scroll;
-
-//         if (scroll > offset) {
-//             if (!$menu.hasClass("tightened")) {
-//                 $menu.addClass("tightened");
-//                 $header.addClass("beam-me-up");
-//             }
-//         }
-//         if (scroll < (offset - 10)) {
-//             if ($menu.hasClass("tightened")) {
-//                 $menu.removeClass("tightened");
-//                 $header.removeClass("beam-me-up");
-//             }
-//         }
-
-//         scrolling = false;
-//     }
-
-//     // Request animation frame for smooth performance
-//     function onScroll() {
-//         if (!scrolling) {
-//             window.requestAnimationFrame(handleScroll);
-//             scrolling = true;
-//         }
-//     }
-//     $(window).on('scroll', onScroll);
-
-//     // Check scroll position on page load
-//     handleScroll();
-// });
-
-// Sticky navbar behaviour
 $(function() {
     var $menu = $("#menu.sticky");
+    var $header = $("#header.sticky");
 
     // Nothing to do if the horizontal nav isn't sticky
     if (!$menu.length) {
         return;
     }
 
-    var $header = $("#header.sticky");
-
     // Zero-height marker that stays in normal flow, immediately before the
     // fixed navbar. It scrolls with the document, so the classes we toggle
-    // can never move it — this is what removes the feedback loop.
+    // can never move it.
     var $trigger = $("<div/>", {
-        "class": "sticky-trigger",
+        "class": "sticky-sentinel",
         "aria-hidden": "true"
-    }).css({
-        height: 0,
-        margin: 0,
-        padding: 0,
-        border: 0
     });
 
-    // Inserted before #menu, not after, so the `#menu.sticky + .ui.vertical.segment`
+    // Inserted before #menu, so the `#menu.sticky + .ui.vertical.segment`
     // padding rule in menu.css keeps matching.
     $trigger.insertBefore($menu);
 
@@ -153,7 +105,7 @@ $(function() {
         once: false,          // fire on every crossing, not just the first
         silent: true,
         observeChanges: false,
-        offset: -50,          // fire 50px after the marker passes the top (0 = right at it)
+        offset: -100,          // fire 100px after the marker passes the top (0 = right at it)
         onTopPassed: function() {
             $menu.addClass("tightened");
             $header.addClass("beam-me-up");
