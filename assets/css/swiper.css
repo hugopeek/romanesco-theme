@@ -585,7 +585,7 @@ button[class*="swiper-button"].outside.stretched {
   max-width: 2vw;
 }
 .inverted.swiper button[class*="swiper-button"]:hover,
-.inverted.swiper + button[class*="swiper-button"]:hover {
+.inverted.swiper ~ button[class*="swiper-button"]:hover {
   background: rgba(255, 255, 255, 0.08);
 }
 button[class*="swiper-button"] > .swiper-navigation-icon {
