@@ -285,6 +285,7 @@
 /* Sidebar */
 /* Tab */
 /* Transition */
+/* Nag */
 /*-------------------
        Fonts
 --------------------*/
@@ -543,6 +544,8 @@ button[class*="swiper-button"]:hover {
 button[class*="swiper-button"].stretched {
   height: 100%;
   align-self: stretch;
+  top: 0;
+  margin: 0;
 }
 button[class*="swiper-button"].stretched.swiper-button-prev {
   left: 0;
