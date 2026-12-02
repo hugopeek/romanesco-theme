@@ -107,7 +107,8 @@ img.lazy {
 
 // SVGs
 svg {
-    fill: currentColor; // Takes the fill color of its container
+    // Take the fill color of the container
+    fill: currentColor; 
 
     // Hide in sprite
     &.hidden {
@@ -118,6 +119,16 @@ svg {
     .ui.svg.image & {
         width: 100%;
         height: auto;
+    }
+
+    // De-emphasized SVGs
+    a.ui.svg.image &.muted {
+        color: @lightTextColor;
+        transition: color, 0.2s;
+
+        &:hover {
+            color: @mutedTextColor;
+        }
     }
 }
 
