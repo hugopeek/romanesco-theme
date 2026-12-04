@@ -24,6 +24,15 @@
         }
         > .svg {
             min-width: 1.5em;
+
+            // Enforce 1:1 aspect ratio
+            > img {
+                aspect-ratio: 1/1;
+                object-fit: contain;
+                object-position: 50% 50%;
+            }
+        }
+        &.horizontal > .svg {
             max-width: 2em;
         }
         > a.image {
