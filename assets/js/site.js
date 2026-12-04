@@ -70,7 +70,7 @@ $(function() {
     var $nag = $('.ui.nag');
     if ($nag.length) {
         $nag.nag({
-            persist: true,
+            //persist: true,
             expires: 1,
             secure: true,
             samesite: true,
